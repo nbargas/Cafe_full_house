@@ -1,12 +1,10 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Café Full House Rock Bar | Santo André - SP</title>
-  <meta name="description" content="Café Full House Rock Bar em Santo André. Cafés especiais, drinks autorais, porções artesanais, rock ao vivo e reservas diretas pelo WhatsApp." />
-
-  <!-- Ícone na aba do navegador (Favicon) -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Café Full House | Rock Bar, Drinks & Porções em Santo André</title>
+  <meta name="description" content="Café Full House Rock Bar em Santo André - SP. Drinks autorais, cervejas geladas, porções artesanais e rock ao vivo." />
   <link rel="icon" type="image/png" href="rei.cafe.png" />
 
   <!-- Google Fonts -->
@@ -14,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet" />
 
-  <!-- Tailwind CSS via CDN -->
+  <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -22,510 +20,429 @@
         extend: {
           colors: {
             forest: {
-              950: '#050C08',
-              900: '#08130D',
-              850: '#0B1911',
-              800: '#112419',
-              700: '#1A3626',
+              950: '#07120c',
+              900: '#0b1d14',
+              850: '#10281c',
+              800: '#163626'
             },
             gold: {
-              300: '#F3DC8B',
-              400: '#E5C158',
-              500: '#D4AF37',
-              600: '#B59124',
-              700: '#8E6F16',
+              300: '#f5d076',
+              400: '#e8b948',
+              500: '#d4a024',
+              600: '#b08014'
             }
           },
           fontFamily: {
-            display: ['Oswald', 'sans-serif'],
             sans: ['Inter', 'sans-serif'],
+            display: ['Oswald', 'sans-serif']
           }
         }
       }
     };
   </script>
 
-  <!-- CSS Personalizado -->
   <link rel="stylesheet" href="style.css" />
 </head>
-<body class="bg-forest-900 text-stone-100 font-sans antialiased selection:bg-gold-500 selection:text-forest-950">
+<body class="bg-forest-950 text-stone-100 font-sans antialiased selection:bg-gold-500 selection:text-forest-950">
 
-  <!-- ================= HEADER / NAVBAR ================= -->
-  <header id="navbar" class="fixed top-0 inset-x-0 z-40 transition-all duration-300 bg-forest-950/90 backdrop-blur-md border-b border-gold-500/20">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex items-center justify-between h-20">
-        <!-- Logo Canto Superior Esquerdo -->
-        <a href="#inicio" class="flex items-center gap-3 group focus:outline-none">
-          <div class="w-12 h-12 shrink-0 rounded-full bg-black border border-gold-500/50 overflow-hidden flex items-center justify-center p-1 shadow-md transition-transform duration-500 ease-out group-hover:scale-105 group-hover:rotate-3">
-            <img
-              src="rei.cafe.png"
-              alt="Logo Café Full House Rock Bar"
-              class="w-full h-full object-contain"
-            />
-          </div>
-          <div>
-            <span class="block font-display text-xl sm:text-2xl font-bold tracking-wider text-gold-400 group-hover:text-gold-300 transition-colors duration-300 leading-none uppercase">
-              Café Full House
-            </span>
-            <span class="block text-[11px] tracking-[0.22em] text-stone-300 uppercase mt-1">
-              Rock Bar • Santo André
-            </span>
-          </div>
-        </a>
+  <!-- Barra de Progresso de Leitura no Topo -->
+  <div id="scroll-progress" class="fixed top-0 left-0 h-1 bg-gradient-to-r from-gold-600 via-gold-400 to-gold-300 z-[60] transition-all duration-150" style="width: 0%"></div>
 
-        <!-- Menu Desktop -->
-        <nav class="hidden lg:flex items-center gap-7 text-sm font-medium">
-          <a href="#historia" class="nav-link text-stone-200 hover:text-gold-400">Nossa História</a>
-          <a href="#cardapio" class="nav-link text-stone-200 hover:text-gold-400">Cardápio</a>
-          <a href="#agenda" class="nav-link text-stone-200 hover:text-gold-400">Agenda</a>
-          <a href="#avaliacoes" class="nav-link text-stone-200 hover:text-gold-400">Avaliações</a>
-          <a href="#localizacao" class="nav-link text-stone-200 hover:text-gold-400">Localização</a>
-        </nav>
-
-        <!-- Botão Reserva + Menu Mobile -->
-        <div class="flex items-center gap-3">
-          <button
-            type="button"
-            onclick="openReserveModal()"
-            class="btn-gold hidden sm:inline-flex items-center gap-2 font-display font-bold uppercase tracking-wider text-sm px-5 py-2.5 rounded-lg cursor-pointer"
-          >
-            <span>Reservar Mesa</span>
-          </button>
-
-          <button
-            id="mobile-menu-btn"
-            type="button"
-            aria-label="Abrir menu de navegação"
-            aria-expanded="false"
-            class="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded-lg border border-gold-500/30 text-gold-400 hover:bg-forest-800 hover:border-gold-400 transition-all duration-300 cursor-pointer"
-          >
-            <svg id="menu-icon-open" class="w-6 h-6 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
-            </svg>
-            <svg id="menu-icon-close" class="w-6 h-6 hidden transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
-            </svg>
-          </button>
+  <!-- ================= NAVBAR ================= -->
+  <header class="fixed top-0 inset-x-0 z-50 bg-forest-950/90 backdrop-blur-md border-b border-gold-500/20">
+    <div class="w-full max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 h-20 flex items-center justify-between">
+      <!-- Logo -->
+      <a href="#inicio" class="flex items-center gap-3 group">
+        <img src="rei.cafe.png" alt="Logo Café Full House" class="w-12 h-12 rounded-full object-cover border-2 border-gold-400 shadow-lg group-hover:scale-105 transition-transform" />
+        <div>
+          <span class="font-display text-xl sm:text-2xl font-bold tracking-wider uppercase text-white block leading-none">
+            Café <span class="text-gold-400">Full House</span>
+          </span>
+          <span class="text-[11px] uppercase tracking-[0.25em] text-gold-300/80 block mt-0.5">Rock Bar • Santo André</span>
         </div>
-      </div>
-    </div>
+      </a>
 
-    <!-- Drawer Mobile / Tablet -->
-    <div id="mobile-menu" class="hidden lg:hidden bg-forest-950/98 border-t border-gold-500/20 px-4 pt-4 pb-6 animate-slide-down">
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-        <a href="#historia" class="mobile-nav-link px-4 py-3 rounded-lg text-stone-200 hover:bg-forest-800 hover:text-gold-400 hover:translate-x-1 transition-all duration-200 font-medium">Nossa História</a>
-        <a href="#cardapio" class="mobile-nav-link px-4 py-3 rounded-lg text-stone-200 hover:bg-forest-800 hover:text-gold-400 hover:translate-x-1 transition-all duration-200 font-medium">Cardápio</a>
-        <a href="#agenda" class="mobile-nav-link px-4 py-3 rounded-lg text-stone-200 hover:bg-forest-800 hover:text-gold-400 hover:translate-x-1 transition-all duration-200 font-medium">Programação & Shows</a>
-        <a href="#avaliacoes" class="mobile-nav-link px-4 py-3 rounded-lg text-stone-200 hover:bg-forest-800 hover:text-gold-400 hover:translate-x-1 transition-all duration-200 font-medium">Avaliações</a>
-        <a href="#localizacao" class="mobile-nav-link px-4 py-3 rounded-lg text-stone-200 hover:bg-forest-800 hover:text-gold-400 hover:translate-x-1 transition-all duration-200 font-medium">Horários & Localização</a>
-        <button
-          type="button"
-          onclick="openReserveModal(); closeMobileMenu();"
-          class="btn-gold sm:col-span-2 mt-2 w-full font-display font-bold uppercase tracking-wider py-3.5 rounded-lg cursor-pointer"
-        >
-          Reservar Mesa pelo WhatsApp
+      <!-- Menu Desktop -->
+      <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-stone-200">
+        <a href="#inicio" class="hover:text-gold-400 transition-colors">Início</a>
+        <a href="#experiencia" class="hover:text-gold-400 transition-colors">A Casa</a>
+        <a href="#cardapio" class="hover:text-gold-400 transition-colors">Cardápio</a>
+        <a href="#galeria" class="hover:text-gold-400 transition-colors">Galeria</a>
+        <a href="#agenda" class="hover:text-gold-400 transition-colors">Programação</a>
+        <a href="#avaliacoes" class="hover:text-gold-400 transition-colors">Avaliações</a>
+        <a href="#localizacao" class="hover:text-gold-400 transition-colors">Localização</a>
+      </nav>
+
+      <!-- Ações Desktop -->
+      <div class="hidden sm:flex items-center gap-3">
+        <button onclick="openReserveModal()" class="px-5 py-2.5 rounded-xl bg-gold-500 hover:bg-gold-400 text-forest-950 font-display font-bold uppercase tracking-wider text-sm transition-all shadow-lg shadow-gold-500/20 hover:scale-105">
+          Reservar Mesa
         </button>
       </div>
+
+      <!-- Botão Mobile -->
+      <button id="mobile-menu-btn" aria-label="Abrir Menu" aria-expanded="false" class="lg:hidden p-2.5 rounded-xl border border-gold-500/30 text-gold-400 hover:bg-forest-850">
+        <svg id="menu-icon-open" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+        <svg id="menu-icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Drawer Mobile -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-forest-900 border-b border-gold-500/20 px-6 py-5 space-y-3">
+      <a href="#inicio" class="mobile-nav-link block py-2 text-stone-200 hover:text-gold-400 font-medium">Início</a>
+      <a href="#experiencia" class="mobile-nav-link block py-2 text-stone-200 hover:text-gold-400 font-medium">A Casa</a>
+      <a href="#cardapio" class="mobile-nav-link block py-2 text-stone-200 hover:text-gold-400 font-medium">Cardápio</a>
+      <a href="#galeria" class="mobile-nav-link block py-2 text-stone-200 hover:text-gold-400 font-medium">Galeria</a>
+      <a href="#agenda" class="mobile-nav-link block py-2 text-stone-200 hover:text-gold-400 font-medium">Programação</a>
+      <a href="#avaliacoes" class="mobile-nav-link block py-2 text-stone-200 hover:text-gold-400 font-medium">Avaliações</a>
+      <a href="#localizacao" class="mobile-nav-link block py-2 text-stone-200 hover:text-gold-400 font-medium">Localização</a>
+      <button onclick="closeMobileMenu(); openReserveModal()" class="w-full mt-2 py-3 rounded-xl bg-gold-500 text-forest-950 font-display font-bold uppercase tracking-wider">
+        Reservar Mesa Agora
+      </button>
     </div>
   </header>
 
-  <!-- ================= HERO SECTION ================= -->
-  <section id="inicio" class="relative min-h-[92vh] flex items-center pt-28 pb-16 overflow-hidden hero-bg">
-    <div class="absolute inset-0 bg-gradient-to-b from-forest-950/85 via-forest-900/80 to-forest-900"></div>
-
-    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
-      <div class="grid lg:grid-cols-12 gap-10 items-center">
-        <!-- Coluna Texto -->
-        <div class="lg:col-span-7 text-center lg:text-left hero-entrance">
-          <!-- Badge de Status Dinâmico -->
-          <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-forest-800/90 border border-gold-500/30 mb-6">
-            <span id="hero-status-dot" class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
-            <span id="hero-status-text" class="text-xs sm:text-sm font-medium text-stone-200">
-              Verificando horário de funcionamento...
-            </span>
-          </div>
-
-          <h1 class="hero-title font-display font-bold uppercase text-white tracking-tight leading-[1.05]">
-            Onde o Aroma do Café Encontra a Alma do
-            <span class="text-gold-400 block sm:inline">Rock & Roll</span>
-          </h1>
-
-          <p class="mt-5 text-base sm:text-lg text-stone-300 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
-            No coração de Santo André, o <strong class="text-gold-300 font-semibold">Café Full House Rock Bar</strong> reúne cafés especiais, drinks autorais, gastronomia artesanal e música ao vivo em um ambiente feito para criar memórias inesquecíveis.
-          </p>
-
-          <!-- Botões de Ação -->
-          <div class="mt-8 flex flex-col sm:flex-row items-stretch sm:items-center justify-center lg:justify-start gap-4">
-            <button
-              type="button"
-              onclick="openReserveModal()"
-              class="btn-gold group inline-flex items-center justify-center gap-2.5 font-display font-bold uppercase tracking-wider text-base px-8 py-4 rounded-xl cursor-pointer"
-            >
-              <span>Garantir Minha Mesa</span>
-              <svg class="w-5 h-5 transition-transform duration-300 group-hover:translate-x-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
-              </svg>
-            </button>
-
-            <a
-              href="#cardapio"
-              class="btn-outline inline-flex items-center justify-center gap-2 font-display font-semibold uppercase tracking-wider text-base px-8 py-4 rounded-xl"
-            >
-              Explorar Cardápio
-            </a>
-          </div>
-
-          <!-- Info Rápida -->
-          <div class="mt-10 pt-6 border-t border-gold-500/20 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 sm:gap-8 text-sm text-stone-300">
-            <div class="flex items-center gap-2">
-              <span class="text-gold-400">📍</span>
-              <span>R. Sen. Flaquer, 684 - Centro, Santo André</span>
-            </div>
-            <div class="flex items-center gap-2">
-              <span class="text-gold-400">🎸</span>
-              <span>Shows & Acústicos todo fim de semana</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Coluna Emblema (Foto Redonda Rei do Rock) -->
-        <div class="lg:col-span-5 flex justify-center hero-entrance-delayed">
-          <div class="emblem-float relative w-64 h-64 sm:w-80 sm:h-80 rounded-full bg-black border-2 border-gold-500/40 overflow-hidden flex items-center justify-center p-3 shadow-2xl shadow-black/60 hover:border-gold-400 transition-colors duration-500">
-            <div class="absolute inset-2 rounded-full border border-dashed border-gold-500/25 pointer-events-none z-10"></div>
-            <img
-              src="rei.cafe.png"
-              alt="Logotipo Café Full House Rock Bar"
-              class="w-full h-full object-contain"
-            />
-          </div>
-        </div>
-      </div>
+  <!-- ================= HERO FULL-SCREEN COM SLIDER DE IMAGENS ================= -->
+  <section id="inicio" class="relative min-h-screen w-full flex items-center pt-20 overflow-hidden">
+    <!-- Slides de Fundo em Tela Cheia -->
+    <div id="hero-slides" class="absolute inset-0 z-0">
+      <div class="hero-slide active" style="background-image: url('https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=1920&q=80');"></div>
+      <div class="hero-slide" style="background-image: url('https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&fit=crop&w=1920&q=80');"></div>
+      <div class="hero-slide" style="background-image: url('https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?auto=format&fit=crop&w=1920&q=80');"></div>
+      <!-- Camada escura para contraste impecável -->
+      <div class="absolute inset-0 bg-gradient-to-r from-forest-950/95 via-forest-950/80 to-forest-950/45"></div>
+      <div class="absolute inset-0 bg-gradient-to-t from-forest-950 via-transparent to-forest-950/60"></div>
     </div>
-  </section>
 
-  <!-- ================= NOSSA HISTÓRIA ================= -->
-  <section id="historia" class="py-20 bg-forest-850 border-t border-gold-500/15">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="max-w-3xl mx-auto text-center mb-14 reveal-on-scroll">
-        <span class="text-gold-400 font-display uppercase tracking-[0.25em] text-sm font-semibold">Nossa Essência</span>
-        <h2 class="mt-2 font-display text-3xl sm:text-4xl lg:text-5xl font-bold uppercase text-white">
-          Um Sonho de Família Transformado em Casa para Todos
-        </h2>
-      </div>
-
-      <div class="grid lg:grid-cols-12 gap-10 items-center">
-        <div class="lg:col-span-7 space-y-5 text-stone-300 leading-relaxed text-base sm:text-lg reveal-on-scroll">
-          <p>
-            O <strong class="text-gold-400">Café Full House Rock Bar</strong> não nasceu apenas de um plano de negócios — nasceu do sonho de um homem de família que sempre acreditou no poder de reunir pessoas em torno de uma boa mesa, uma xícara de café passado na hora e acordes que tocam a alma.
-          </p>
-          <p>
-            Durante anos, entre jornadas de trabalho e momentos em família, amadureceu o desejo de abrir as portas de um lugar em Santo André onde ninguém se sentisse apenas um cliente, mas sim um convidado de honra. O nome <strong class="text-gold-300">Full House</strong> carrega esse exato significado: <em>casa cheia de vida, risadas, abraços e histórias compartilhadas</em>.
-          </p>
-
-          <blockquote class="my-6 p-6 rounded-2xl bg-forest-900 border-l-4 border-gold-500 shadow-lg hover:bg-forest-800/60 transition-colors duration-300">
-            <p class="italic text-stone-100 text-base sm:text-lg">
-              “Mais do que servir o melhor café, o drink perfeito ou a trilha sonora ideal, nosso maior propósito é que cada pessoa que cruze nossa porta leve consigo uma memória feliz para guardar a vida inteira.”
-            </p>
-            <footer class="mt-3 text-sm font-display uppercase tracking-wider text-gold-400">
-              — Fundador do Café Full House Rock Bar
-            </footer>
-          </blockquote>
-
-          <div class="pt-2 flex flex-wrap gap-4">
-            <button
-              type="button"
-              onclick="openReserveModal()"
-              class="btn-gold font-display font-bold uppercase tracking-wider px-6 py-3 rounded-xl cursor-pointer"
-            >
-              Faça Parte Dessa História
-            </button>
-            <a
-              href="#avaliacoes"
-              class="btn-outline font-display font-semibold uppercase tracking-wider px-6 py-3 rounded-xl"
-            >
-              Ver Relatos de Clientes
-            </a>
-          </div>
+    <!-- Conteúdo Principal ocupando bem a largura -->
+    <div class="relative z-10 w-full max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 py-14 grid lg:grid-cols-12 gap-10 items-center">
+      <div class="lg:col-span-7 space-y-6">
+        <!-- Badge de Status em Tempo Real -->
+        <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-forest-900/90 border border-gold-500/30 backdrop-blur-md">
+          <span id="hero-status-dot" class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+          <span id="hero-status-text" class="text-xs sm:text-sm font-medium text-gold-200">Verificando horário...</span>
         </div>
 
-        <!-- 3 Pilares -->
-        <div class="lg:col-span-5 grid gap-5 reveal-on-scroll">
-          <div class="card-hover p-6 rounded-2xl bg-forest-900 border border-gold-500/20">
-            <div class="text-2xl mb-2">🏡</div>
-            <h3 class="font-display text-xl font-bold uppercase text-gold-400">Sonho de Família</h3>
-            <p class="mt-2 text-sm text-stone-300 leading-relaxed">
-              Construído com dedicação, valores sólidos e hospitalidade genuína para acolher amigos, casais e famílias inteiras.
-            </p>
-          </div>
+        <h1 class="font-display text-5xl sm:text-6xl lg:text-7xl xl:text-8xl font-bold uppercase tracking-tight text-white leading-[0.95]">
+          Drinks Autorais, <span class="text-gold-400">Porções</span> & <span class="text-gold-400">Rock N' Roll</span>
+        </h1>
 
-          <div class="card-hover p-6 rounded-2xl bg-forest-900 border border-gold-500/20">
-            <div class="text-2xl mb-2">☕🎸</div>
-            <h3 class="font-display text-xl font-bold uppercase text-gold-400">Alma & Hospitalidade</h3>
-            <p class="mt-2 text-sm text-stone-300 leading-relaxed">
-              Da seleção dos grãos especiais à curadoria musical de rock clássico e acústico, cada detalhe é pensado com carinho.
-            </p>
-          </div>
-
-          <div class="card-hover p-6 rounded-2xl bg-forest-900 border border-gold-500/20">
-            <div class="text-2xl mb-2">✨</div>
-            <h3 class="font-display text-xl font-bold uppercase text-gold-400">Fábrica de Memórias</h3>
-            <p class="mt-2 text-sm text-stone-300 leading-relaxed">
-              Aniversários, reencontros ou aquela pausa merecida no fim do dia: celebramos cada momento ao seu lado.
-            </p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ================= CARDÁPIO INTERATIVO ================= -->
-  <section id="cardapio" class="py-20 bg-forest-900 border-t border-gold-500/15">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="text-center max-w-3xl mx-auto mb-10 reveal-on-scroll">
-        <span class="text-gold-400 font-display uppercase tracking-[0.25em] text-sm font-semibold">Sabores da Casa</span>
-        <h2 class="mt-2 font-display text-3xl sm:text-4xl lg:text-5xl font-bold uppercase text-white">
-          Nosso Cardápio
-        </h2>
-        <p class="mt-3 text-stone-300">
-          Do espresso encorpado aos drinks autorais e porções artesanais preparados na hora.
+        <p class="text-base sm:text-lg lg:text-xl text-stone-200 max-w-2xl leading-relaxed">
+          No coração de Santo André, o <strong>Café Full House Rock Bar</strong> reúne coquetelaria de alta qualidade, cervejas trincando, porções generosas e música ao vivo.
         </p>
-      </div>
 
-      <!-- Abas do Cardápio -->
-      <div class="flex overflow-x-auto no-scrollbar justify-start sm:justify-center gap-3 pb-4 mb-8 reveal-on-scroll">
-        <button
-          type="button"
-          data-category="cafes"
-          class="menu-tab active shrink-0 px-6 py-3 rounded-xl font-display uppercase tracking-wider text-sm font-bold border cursor-pointer"
-        >
-          ☕ Cafés & Especiais
-        </button>
-        <button
-          type="button"
-          data-category="drinks"
-          class="menu-tab shrink-0 px-6 py-3 rounded-xl font-display uppercase tracking-wider text-sm font-bold border cursor-pointer"
-        >
-          🍸 Drinks & Cervejas
-        </button>
-        <button
-          type="button"
-          data-category="petiscos"
-          class="menu-tab shrink-0 px-6 py-3 rounded-xl font-display uppercase tracking-wider text-sm font-bold border cursor-pointer"
-        >
-          🍔 Petiscos & Burgers
-        </button>
-      </div>
-
-      <!-- Grid Dinâmico de Itens -->
-      <div id="menu-items-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
-    </div>
-  </section>
-
-  <!-- ================= AGENDA & SHOWS ================= -->
-  <section id="agenda" class="py-20 bg-forest-850 border-t border-gold-500/15">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="text-center max-w-3xl mx-auto mb-12 reveal-on-scroll">
-        <span class="text-gold-400 font-display uppercase tracking-[0.25em] text-sm font-semibold">Palco Full House</span>
-        <h2 class="mt-2 font-display text-3xl sm:text-4xl lg:text-5xl font-bold uppercase text-white">
-          Programação da Semana
-        </h2>
-        <p class="mt-3 text-stone-300">
-          Escolha sua noite favorita e garanta sua mesa antecipadamente pelo WhatsApp.
-        </p>
-      </div>
-
-      <div class="grid md:grid-cols-3 gap-6 reveal-on-scroll">
-        <!-- Sexta -->
-        <article class="card-hover rounded-2xl bg-forest-900 border border-gold-500/25 p-6 flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between mb-4">
-              <span class="px-3 py-1 rounded-full bg-gold-500/15 text-gold-400 font-display uppercase text-xs font-bold tracking-wider">
-                Sexta-Feira • 21h
-              </span>
-              <span class="text-xs text-stone-400">Casa aberta 18h–01h</span>
-            </div>
-            <h3 class="font-display text-2xl font-bold uppercase text-white">Classic Rock Night</h3>
-            <p class="mt-2 text-sm text-stone-300 leading-relaxed">
-              Os maiores hinos do rock internacional dos anos 70, 80 e 90 ao vivo com banda completa e chopp gelado.
-            </p>
-          </div>
-          <button
-            type="button"
-            onclick="openReserveModal('Sexta-Feira - Classic Rock Night')"
-            class="btn-gold mt-6 w-full py-3 rounded-xl font-display font-bold uppercase tracking-wider text-sm cursor-pointer"
-          >
-            Reservar para Sexta
+        <div class="flex flex-wrap items-center gap-4 pt-2">
+          <button onclick="openReserveModal()" class="px-8 py-4 rounded-xl bg-gold-500 hover:bg-gold-400 text-forest-950 font-display font-bold uppercase tracking-wider text-base transition-all shadow-xl shadow-gold-500/25 hover:-translate-y-0.5">
+            Reservar Minha Mesa
           </button>
+          <a href="#cardapio" class="px-8 py-4 rounded-xl bg-forest-900/85 hover:bg-forest-800 border border-gold-500/40 text-white font-display font-bold uppercase tracking-wider text-base transition-all backdrop-blur-md">
+            Explorar Cardápio
+          </a>
+        </div>
+
+        <!-- Destaques Rápidos -->
+        <div class="grid grid-cols-3 gap-4 pt-6 border-t border-gold-500/20 max-w-xl">
+          <div>
+            <span class="font-display text-2xl sm:text-3xl font-bold text-gold-400 block">DRINKS</span>
+            <span class="text-xs text-stone-300">Coquetelaria & Doses</span>
+          </div>
+          <div>
+            <span class="font-display text-2xl sm:text-3xl font-bold text-gold-400 block">AO VIVO</span>
+            <span class="text-xs text-stone-300">Clássicos do Rock</span>
+          </div>
+          <div>
+            <span class="font-display text-2xl sm:text-3xl font-bold text-gold-400 block">PORÇÕES</span>
+            <span class="text-xs text-stone-300">Burgers & Petiscos</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Emblema + Card Visual Flutuante à Direita -->
+      <div class="lg:col-span-5 flex flex-col items-center justify-center">
+        <div class="relative group">
+          <div class="absolute -inset-3 rounded-full bg-gradient-to-tr from-gold-600 via-gold-400 to-emerald-500 opacity-35 blur-xl group-hover:opacity-60 transition-opacity"></div>
+          <img src="rei.cafe.png" alt="Emblema Café Full House" class="relative w-64 h-64 sm:w-80 sm:h-80 xl:w-96 xl:h-96 rounded-full object-cover border-4 border-gold-400 shadow-2xl animate-float" />
+        </div>
+
+        <!-- Controles do Slider do Hero -->
+        <div class="mt-8 flex items-center gap-3 bg-forest-900/80 backdrop-blur-md px-4 py-2 rounded-full border border-gold-500/25">
+          <button onclick="setHeroSlide(0)" class="hero-dot active w-3 h-3 rounded-full bg-gold-400 transition-all" aria-label="Slide 1"></button>
+          <button onclick="setHeroSlide(1)" class="hero-dot w-3 h-3 rounded-full bg-stone-500 hover:bg-gold-300 transition-all" aria-label="Slide 2"></button>
+          <button onclick="setHeroSlide(2)" class="hero-dot w-3 h-3 rounded-full bg-stone-500 hover:bg-gold-300 transition-all" aria-label="Slide 3"></button>
+          <span id="hero-slide-caption" class="text-xs text-gold-300 font-medium pl-2 border-l border-gold-500/20">Ambiente Rock Bar</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= A CASA / EXPERIÊNCIA VISUAL (GRID LARGO) ================= -->
+  <section id="experiencia" class="py-20 bg-forest-900 border-y border-gold-500/15">
+    <div class="w-full max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12">
+      <div class="text-center max-w-3xl mx-auto mb-14 reveal-on-scroll">
+        <span class="text-gold-400 font-display uppercase tracking-[0.25em] text-xs font-bold">O Ponto de Encontro do Rock</span>
+        <h2 class="mt-2 font-display text-4xl sm:text-5xl font-bold uppercase text-white">A Experiência Full House</h2>
+        <p class="mt-3 text-stone-300 text-base sm:text-lg">
+          Bar completo com drinks exclusivos, cervejas geladas, cozinha de bar e palco com o melhor do rock.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-8 reveal-on-scroll">
+        <!-- Card 1 -->
+        <div class="group relative h-[420px] rounded-3xl overflow-hidden border border-gold-500/25 shadow-2xl">
+          <img src="https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&fit=crop&w=900&q=80" alt="Coquetelaria & Drinks" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" />
+          <div class="absolute inset-0 bg-gradient-to-t from-forest-950 via-forest-950/50 to-transparent"></div>
+          <div class="absolute bottom-0 p-7">
+            <span class="px-3 py-1 rounded-full bg-gold-500 text-forest-950 font-display text-xs font-bold uppercase">Coquetelaria</span>
+            <h3 class="mt-3 font-display text-2xl font-bold uppercase text-white">Drinks Autorais & Doses</h3>
+            <p class="mt-2 text-sm text-stone-200">Coquetéis clássicos, autorais, gin tônicas, whiskeys selecionados e shots especiais.</p>
+          </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="group relative h-[420px] rounded-3xl overflow-hidden border border-gold-500/25 shadow-2xl">
+          <img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=900&q=80" alt="Porções e Comidas" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" />
+          <div class="absolute inset-0 bg-gradient-to-t from-forest-950 via-forest-950/50 to-transparent"></div>
+          <div class="absolute bottom-0 p-7">
+            <span class="px-3 py-1 rounded-full bg-gold-500 text-forest-950 font-display text-xs font-bold uppercase">Gastronomia</span>
+            <h3 class="mt-3 font-display text-2xl font-bold uppercase text-white">Porções & Burgers</h3>
+            <p class="mt-2 text-sm text-stone-200">Porções generosas para dividir com a galera e burgers artesanais preparados na hora.</p>
+          </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="group relative h-[420px] rounded-3xl overflow-hidden border border-gold-500/25 shadow-2xl">
+          <img src="https://images.unsplash.com/photo-1501386761578-eac5c94b800a?auto=format&fit=crop&w=900&q=80" alt="Música ao Vivo" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" />
+          <div class="absolute inset-0 bg-gradient-to-t from-forest-950 via-forest-950/50 to-transparent"></div>
+          <div class="absolute bottom-0 p-7">
+            <span class="px-3 py-1 rounded-full bg-gold-500 text-forest-950 font-display text-xs font-bold uppercase">Palco & Som</span>
+            <h3 class="mt-3 font-display text-2xl font-bold uppercase text-white">Rock & Blues Ao Vivo</h3>
+            <p class="mt-2 text-sm text-stone-200">Acústica envolvente e bandas selecionadas para embalar suas noites em Santo André.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CARDÁPIO INTERATIVO COM FOTOS ================= -->
+  <section id="cardapio" class="py-20 bg-forest-950">
+    <div class="w-full max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12">
+      <div class="text-center max-w-3xl mx-auto">
+        <span class="text-gold-400 font-display uppercase tracking-[0.25em] text-xs font-bold">Bar & Cozinha</span>
+        <h2 class="mt-2 font-display text-4xl sm:text-5xl font-bold uppercase text-white">Nosso Cardápio</h2>
+        <p class="mt-3 text-stone-300">
+          Drinks autorais, bebidas alcoólicas, cervejas geladas e porções completas para a sua noite.
+        </p>
+
+        <!-- Abas de Categoria -->
+        <div class="mt-8 flex flex-wrap justify-center gap-3">
+          <button data-category="drinks" class="menu-tab active px-6 py-3 rounded-xl border border-gold-500/30 font-display uppercase tracking-wider text-sm font-bold transition-all">
+            🍸 Drinks Autorais
+          </button>
+          <button data-category="bebidas" class="menu-tab px-6 py-3 rounded-xl border border-gold-500/30 font-display uppercase tracking-wider text-sm font-bold transition-all">
+            🍺 Cervejas & Doses
+          </button>
+          <button data-category="porcoes" class="menu-tab px-6 py-3 rounded-xl border border-gold-500/30 font-display uppercase tracking-wider text-sm font-bold transition-all">
+            🍔 Porções & Comidas
+          </button>
+        </div>
+      </div>
+
+      <!-- Grade de Itens com Fotos -->
+      <div id="menu-items-grid" class="mt-12 grid sm:grid-cols-2 lg:grid-cols-3 gap-7"></div>
+    </div>
+  </section>
+
+  <!-- ================= GALERIA VISUAL INTERATIVA (LIGHTBOX) ================= -->
+  <section id="galeria" class="py-20 bg-forest-900 border-y border-gold-500/15">
+    <div class="w-full max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12 reveal-on-scroll">
+        <div>
+          <span class="text-gold-400 font-display uppercase tracking-[0.25em] text-xs font-bold">Clima da Casa</span>
+          <h2 class="mt-2 font-display text-4xl sm:text-5xl font-bold uppercase text-white">Galeria Full House</h2>
+        </div>
+        <p class="text-stone-300 text-sm sm:text-base max-w-md">
+          Clique em qualquer foto para ampliar e sentir a atmosfera do nosso rock bar.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 reveal-on-scroll">
+        <button onclick="openLightbox('https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=1400&q=85', 'Salão Principal & Balcão de Drinks')" class="group relative h-64 sm:h-80 rounded-2xl overflow-hidden border border-gold-500/20 text-left">
+          <img src="https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=800&q=80" alt="Salão Principal" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" />
+          <div class="absolute inset-0 bg-gradient-to-t from-forest-950/90 via-transparent to-transparent opacity-80 group-hover:opacity-100 transition-opacity"></div>
+          <span class="absolute bottom-4 left-4 right-4 font-display uppercase text-sm font-bold text-white">Salão & Balcão</span>
+        </button>
+
+        <button onclick="openLightbox('https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&fit=crop&w=1400&q=85', 'Coquetelaria Autoral & Doses')" class="group relative h-64 sm:h-80 rounded-2xl overflow-hidden border border-gold-500/20 text-left">
+          <img src="https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&fit=crop&w=800&q=80" alt="Coquetelaria" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" />
+          <div class="absolute inset-0 bg-gradient-to-t from-forest-950/90 via-transparent to-transparent opacity-80 group-hover:opacity-100 transition-opacity"></div>
+          <span class="absolute bottom-4 left-4 right-4 font-display uppercase text-sm font-bold text-white">Drinks & Coquetéis</span>
+        </button>
+
+        <button onclick="openLightbox('https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=1400&q=85', 'Burgers & Porções da Casa')" class="group relative h-64 sm:h-80 rounded-2xl overflow-hidden border border-gold-500/20 text-left">
+          <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=800&q=80" alt="Smash Burger" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" />
+          <div class="absolute inset-0 bg-gradient-to-t from-forest-950/90 via-transparent to-transparent opacity-80 group-hover:opacity-100 transition-opacity"></div>
+          <span class="absolute bottom-4 left-4 right-4 font-display uppercase text-sm font-bold text-white">Porções & Burgers</span>
+        </button>
+
+        <button onclick="openLightbox('https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?auto=format&fit=crop&w=1400&q=85', 'Noites de Música ao Vivo')" class="group relative h-64 sm:h-80 rounded-2xl overflow-hidden border border-gold-500/20 text-left">
+          <img src="https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?auto=format&fit=crop&w=800&q=80" alt="Música ao Vivo" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" />
+          <div class="absolute inset-0 bg-gradient-to-t from-forest-950/90 via-transparent to-transparent opacity-80 group-hover:opacity-100 transition-opacity"></div>
+          <span class="absolute bottom-4 left-4 right-4 font-display uppercase text-sm font-bold text-white">Shows & Acústico</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PROGRAMAÇÃO SEMANAL COM IMAGENS ================= -->
+  <section id="agenda" class="py-20 bg-forest-950">
+    <div class="w-full max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12">
+      <div class="text-center max-w-3xl mx-auto mb-14 reveal-on-scroll">
+        <span class="text-gold-400 font-display uppercase tracking-[0.25em] text-xs font-bold">Palco Full House</span>
+        <h2 class="mt-2 font-display text-4xl sm:text-5xl font-bold uppercase text-white">Programação da Semana</h2>
+        <p class="mt-3 text-stone-300">Garanta sua mesa antecipadamente para os dias de casa cheia.</p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-8 reveal-on-scroll">
+        <!-- Quinta -->
+        <article class="card-hover rounded-3xl overflow-hidden bg-forest-850 border border-gold-500/25 flex flex-col">
+          <div class="relative h-52">
+            <img src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=800&q=80" alt="Acústico & Drinks" class="w-full h-full object-cover" />
+            <span class="absolute top-4 left-4 px-3 py-1 rounded-lg bg-forest-950/90 text-gold-400 font-display text-xs font-bold uppercase border border-gold-500/30">Quinta-Feira • 20h</span>
+          </div>
+          <div class="p-6 flex-1 flex flex-col justify-between">
+            <div>
+              <h3 class="font-display text-2xl font-bold uppercase text-white">Acústico & Happy Hour</h3>
+              <p class="mt-2 text-sm text-stone-300">Clássicos do rock internacional e nacional em formato voz e violão com drinks e porções.</p>
+            </div>
+            <button onclick="openReserveModal('Quinta-Feira • Acústico & Happy Hour')" class="mt-6 w-full py-3 rounded-xl bg-gold-500/15 hover:bg-gold-500 text-gold-300 hover:text-forest-950 border border-gold-500/40 font-display font-bold uppercase text-sm tracking-wider transition-all">
+              Reservar para Quinta
+            </button>
+          </div>
+        </article>
+
+        <!-- Sexta -->
+        <article class="card-hover rounded-3xl overflow-hidden bg-forest-850 border border-gold-400/50 flex flex-col shadow-xl shadow-gold-500/10">
+          <div class="relative h-52">
+            <img src="https://images.unsplash.com/photo-1498038432885-c6f3f1b912ee?auto=format&fit=crop&w=800&q=80" alt="Classic Rock Night" class="w-full h-full object-cover" />
+            <span class="absolute top-4 left-4 px-3 py-1 rounded-lg bg-gold-500 text-forest-950 font-display text-xs font-bold uppercase">Sexta-Feira • 21h</span>
+          </div>
+          <div class="p-6 flex-1 flex flex-col justify-between">
+            <div>
+              <h3 class="font-display text-2xl font-bold uppercase text-white">Classic Rock Night</h3>
+              <p class="mt-2 text-sm text-stone-300">Os maiores hinos dos anos 70, 80 e 90 ao vivo com banda completa e chopp trincando.</p>
+            </div>
+            <button onclick="openReserveModal('Sexta-Feira • Classic Rock Night')" class="mt-6 w-full py-3 rounded-xl bg-gold-500 hover:bg-gold-400 text-forest-950 font-display font-bold uppercase text-sm tracking-wider transition-all">
+              Reservar para Sexta
+            </button>
+          </div>
         </article>
 
         <!-- Sábado -->
-        <article class="card-hover rounded-2xl bg-forest-900 border-2 border-gold-500/50 p-6 flex flex-col justify-between shadow-xl shadow-black/40 relative">
-          <span class="absolute -top-3 right-5 bg-gold-500 text-forest-950 font-display text-[11px] font-bold uppercase tracking-widest px-3 py-0.5 rounded-full">
-            Noite Principal
-          </span>
-          <div>
-            <div class="flex items-center justify-between mb-4">
-              <span class="px-3 py-1 rounded-full bg-gold-500/15 text-gold-400 font-display uppercase text-xs font-bold tracking-wider">
-                Sábado • 21h30
-              </span>
-              <span class="text-xs text-stone-400">Casa aberta 16h–01h</span>
-            </div>
-            <h3 class="font-display text-2xl font-bold uppercase text-white">Full House Rock Session</h3>
-            <p class="mt-2 text-sm text-stone-300 leading-relaxed">
-              Especial Rock Nacional & Internacional com energia lá em cima, drinks exclusivos e cardápio completo.
-            </p>
+        <article class="card-hover rounded-3xl overflow-hidden bg-forest-850 border border-gold-500/25 flex flex-col">
+          <div class="relative h-52">
+            <img src="https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?auto=format&fit=crop&w=800&q=80" alt="Full House Rock Session" class="w-full h-full object-cover" />
+            <span class="absolute top-4 left-4 px-3 py-1 rounded-lg bg-forest-950/90 text-gold-400 font-display text-xs font-bold uppercase border border-gold-500/30">Sábado • 21h</span>
           </div>
-          <button
-            type="button"
-            onclick="openReserveModal('Sábado - Full House Rock Session')"
-            class="btn-gold mt-6 w-full py-3 rounded-xl font-display font-bold uppercase tracking-wider text-sm cursor-pointer"
-          >
-            Reservar para Sábado
-          </button>
-        </article>
-
-        <!-- Domingo -->
-        <article class="card-hover rounded-2xl bg-forest-900 border border-gold-500/25 p-6 flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between mb-4">
-              <span class="px-3 py-1 rounded-full bg-gold-500/15 text-gold-400 font-display uppercase text-xs font-bold tracking-wider">
-                Domingo • 18h30
-              </span>
-              <span class="text-xs text-stone-400">Casa aberta 16h–00h</span>
+          <div class="p-6 flex-1 flex flex-col justify-between">
+            <div>
+              <h3 class="font-display text-2xl font-bold uppercase text-white">Full House Rock Session</h3>
+              <p class="mt-2 text-sm text-stone-300">Especial rock & blues com casa cheia, porções artesanais e coquetelaria autoral até 01h.</p>
             </div>
-            <h3 class="font-display text-2xl font-bold uppercase text-white">Acústico & Café Especial</h3>
-            <p class="mt-2 text-sm text-stone-300 leading-relaxed">
-              Fim de tarde acolhedor com voz e violão, blues, rock acústico e harmonização de cafés e sobremesas.
-            </p>
+            <button onclick="openReserveModal('Sábado • Full House Rock Session')" class="mt-6 w-full py-3 rounded-xl bg-gold-500/15 hover:bg-gold-500 text-gold-300 hover:text-forest-950 border border-gold-500/40 font-display font-bold uppercase text-sm tracking-wider transition-all">
+              Reservar para Sábado
+            </button>
           </div>
-          <button
-            type="button"
-            onclick="openReserveModal('Domingo - Acústico & Café Especial')"
-            class="btn-gold mt-6 w-full py-3 rounded-xl font-display font-bold uppercase tracking-wider text-sm cursor-pointer"
-          >
-            Reservar para Domingo
-          </button>
         </article>
       </div>
     </div>
   </section>
 
-  <!-- ================= AVALIAÇÕES DE CLIENTES ================= -->
-  <section id="avaliacoes" class="py-20 bg-forest-900 border-t border-gold-500/15">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="text-center max-w-3xl mx-auto mb-12 reveal-on-scroll">
-        <span class="text-gold-400 font-display uppercase tracking-[0.25em] text-sm font-semibold">Experiência Real</span>
-        <h2 class="mt-2 font-display text-3xl sm:text-4xl lg:text-5xl font-bold uppercase text-white">
-          Avaliações de Quem Vive o Bar
-        </h2>
-        <p class="mt-3 text-stone-300">
-          Avaliações 100% reais enviadas pelos nossos clientes. Deixe a sua experiência abaixo!
-        </p>
+  <!-- ================= AVALIAÇÕES REAIS (FIREBASE) ================= -->
+  <section id="avaliacoes" class="py-20 bg-forest-900 border-y border-gold-500/15">
+    <div class="w-full max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12">
+      <div class="text-center max-w-3xl mx-auto mb-12">
+        <span class="text-gold-400 font-display uppercase tracking-[0.25em] text-xs font-bold">Comunidade Full House</span>
+        <h2 class="mt-2 font-display text-4xl sm:text-5xl font-bold uppercase text-white">Avaliações dos Clientes</h2>
+        <p class="mt-3 text-stone-300">Deixe sua avaliação real sobre nossos drinks, cervejas, porções, atendimento ou música ao vivo.</p>
       </div>
 
-      <div class="grid lg:grid-cols-12 gap-8 items-start reveal-on-scroll">
+      <div class="grid lg:grid-cols-12 gap-8 items-start">
         <!-- Coluna Esquerda: Resumo + Formulário -->
         <div class="lg:col-span-5 space-y-6">
-          <!-- Card Nota Média -->
-          <div class="p-6 rounded-2xl bg-forest-850 border border-gold-500/25">
-            <div class="flex items-center gap-5">
-              <div class="text-center min-w-[95px]">
-                <div id="avg-rating-score" class="font-display text-5xl font-bold text-gold-400">—</div>
-                <div id="avg-rating-stars" class="text-gold-400 text-sm tracking-widest mt-1">☆☆☆☆☆</div>
-                <div id="total-reviews-count" class="text-xs text-stone-400 mt-1">Carregando...</div>
-              </div>
-              <div id="rating-bars" class="flex-1 space-y-1.5 text-xs"></div>
+          <!-- Placar de Notas -->
+          <div class="p-6 rounded-2xl bg-forest-850 border border-gold-500/20 flex items-center gap-6">
+            <div class="text-center">
+              <span id="avg-rating-score" class="font-display text-5xl font-bold text-gold-400 block">—</span>
+              <span id="avg-rating-stars" class="text-gold-400 text-sm tracking-widest block mt-1">☆☆☆☆☆</span>
+              <span id="total-reviews-count" class="text-xs text-stone-400 block mt-1">Carregando...</span>
             </div>
+            <div id="rating-bars" class="flex-1 space-y-1.5 text-xs"></div>
           </div>
 
-          <!-- Formulário de Avaliação -->
-          <form id="review-form" class="p-6 rounded-2xl bg-forest-850 border border-gold-500/25 space-y-4">
-            <h3 class="font-display text-xl font-bold uppercase text-gold-400">Avaliar o Café Full House</h3>
+          <!-- Formulário de Nova Avaliação -->
+          <form id="review-form" class="p-6 rounded-2xl bg-forest-850 border border-gold-500/20 space-y-4">
+            <h3 class="font-display text-xl font-bold uppercase text-white">Deixe sua Avaliação</h3>
 
             <div>
-              <label class="block text-xs uppercase tracking-wider text-stone-300 mb-2">Sua Nota *</label>
-              <div id="star-selector" class="flex items-center gap-2" role="radiogroup" aria-label="Nota de 1 a 5 estrelas">
-                <button type="button" data-star="1" class="star-btn text-3xl text-gold-400 transition-transform duration-200 hover:scale-125 cursor-pointer" aria-label="1 estrela">★</button>
-                <button type="button" data-star="2" class="star-btn text-3xl text-gold-400 transition-transform duration-200 hover:scale-125 cursor-pointer" aria-label="2 estrelas">★</button>
-                <button type="button" data-star="3" class="star-btn text-3xl text-gold-400 transition-transform duration-200 hover:scale-125 cursor-pointer" aria-label="3 estrelas">★</button>
-                <button type="button" data-star="4" class="star-btn text-3xl text-gold-400 transition-transform duration-200 hover:scale-125 cursor-pointer" aria-label="4 estrelas">★</button>
-                <button type="button" data-star="5" class="star-btn text-3xl text-gold-400 transition-transform duration-200 hover:scale-125 cursor-pointer" aria-label="5 estrelas">★</button>
-                <span id="star-label" class="ml-2 text-xs text-gold-300 font-medium">5/5 - Excelente!</span>
+              <label for="review-name" class="block text-xs font-medium text-stone-300 mb-1">Seu Nome</label>
+              <input id="review-name" type="text" required minlength="2" placeholder="Ex: Lucas Andrade" class="w-full px-4 py-2.5 rounded-xl bg-forest-950 border border-gold-500/25 text-white text-sm focus:outline-none focus:border-gold-400" />
+            </div>
+
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-medium text-stone-300 mb-1">Sua Nota</label>
+                <input id="review-rating" type="hidden" value="5" />
+                <div class="flex items-center gap-1">
+                  <button type="button" data-star="1" class="star-btn text-2xl text-gold-400">★</button>
+                  <button type="button" data-star="2" class="star-btn text-2xl text-gold-400">★</button>
+                  <button type="button" data-star="3" class="star-btn text-2xl text-gold-400">★</button>
+                  <button type="button" data-star="4" class="star-btn text-2xl text-gold-400">★</button>
+                  <button type="button" data-star="5" class="star-btn text-2xl text-gold-400">★</button>
+                </div>
+                <span id="star-label" class="text-[11px] text-gold-300 block mt-0.5">5/5 - Excelente!</span>
               </div>
-              <input type="hidden" id="review-rating" value="5" />
+
+              <div>
+                <label for="review-category" class="block text-xs font-medium text-stone-300 mb-1">O que você curtiu?</label>
+                <select id="review-category" class="w-full px-3 py-2.5 rounded-xl bg-forest-950 border border-gold-500/25 text-white text-sm focus:outline-none focus:border-gold-400">
+                  <option value="Drinks Autorais">Drinks Autorais</option>
+                  <option value="Cervejas & Doses">Cervejas & Doses</option>
+                  <option value="Porções & Comidas">Porções & Comidas</option>
+                  <option value="Música ao Vivo">Música ao Vivo</option>
+                  <option value="Atendimento">Atendimento</option>
+                </select>
+              </div>
             </div>
 
             <div>
-              <label for="review-name" class="block text-xs uppercase tracking-wider text-stone-300 mb-1.5">Seu Nome *</label>
-              <input
-                type="text"
-                id="review-name"
-                minlength="2"
-                maxlength="60"
-                required
-                placeholder="Digite seu nome"
-                class="input-field w-full px-4 py-3 rounded-xl bg-forest-900 border border-gold-500/30 text-white placeholder-stone-500"
-              />
-            </div>
-
-            <div>
-              <label for="review-category" class="block text-xs uppercase tracking-wider text-stone-300 mb-1.5">O que mais curtiu?</label>
-              <select
-                id="review-category"
-                class="input-field w-full px-4 py-3 rounded-xl bg-forest-900 border border-gold-500/30 text-white"
-              >
-                <option value="Cafés & Drinks">Cafés & Drinks</option>
-                <option value="Shows & Ambiente">Shows & Ambiente</option>
-                <option value="Atendimento & Gastronomia">Atendimento & Gastronomia</option>
-              </select>
-            </div>
-
-            <div>
-              <label for="review-comment" class="block text-xs uppercase tracking-wider text-stone-300 mb-1.5">Seu Comentário *</label>
-              <textarea
-                id="review-comment"
-                rows="3"
-                minlength="5"
-                maxlength="500"
-                required
-                placeholder="Conte como foi sua experiência real no bar..."
-                class="input-field w-full px-4 py-3 rounded-xl bg-forest-900 border border-gold-500/30 text-white placeholder-stone-500"
-              ></textarea>
+              <label for="review-comment" class="block text-xs font-medium text-stone-300 mb-1">Seu Comentário</label>
+              <textarea id="review-comment" rows="3" required minlength="5" placeholder="Conte como foi sua experiência no Café Full House..." class="w-full px-4 py-2.5 rounded-xl bg-forest-950 border border-gold-500/25 text-white text-sm focus:outline-none focus:border-gold-400"></textarea>
             </div>
 
             <label class="flex items-start gap-2.5 text-xs text-stone-300 cursor-pointer">
-              <input type="checkbox" id="review-lgpd" required class="mt-0.5 accent-gold-500" />
-              <span>
-                Concordo com a publicação pública do meu nome e comentário conforme a
-                <button type="button" onclick="openLgpdModal()" class="text-gold-400 hover:text-gold-300 underline transition-colors">Política de Privacidade (LGPD)</button>.
-              </span>
+              <input id="review-lgpd" type="checkbox" required class="mt-0.5 rounded border-gold-500/40 text-gold-500 focus:ring-0" />
+              <span>Autorizo a exibição pública do meu nome e comentário conforme a <button type="button" onclick="openLgpdModal()" class="text-gold-400 underline">Política de Privacidade</button>.</span>
             </label>
 
-            <button
-              type="submit"
-              id="review-submit-btn"
-              class="btn-gold w-full py-3.5 rounded-xl font-display font-bold uppercase tracking-wider text-sm cursor-pointer"
-            >
+            <button id="review-submit-btn" type="submit" class="w-full py-3 rounded-xl bg-gold-500 hover:bg-gold-400 text-forest-950 font-display font-bold uppercase tracking-wider text-sm transition-all">
               Publicar Avaliação Real
             </button>
           </form>
         </div>
 
-        <!-- Coluna Direita: Filtros + Lista de Avaliações Reais -->
+        <!-- Coluna Direita: Filtros + Lista -->
         <div class="lg:col-span-7 space-y-5">
-          <div class="flex overflow-x-auto no-scrollbar gap-2 pb-1">
-            <button type="button" data-filter="all" class="review-filter active shrink-0 px-4 py-2 rounded-lg text-xs font-display uppercase tracking-wider font-bold border cursor-pointer">
-              Todas
-            </button>
-            <button type="button" data-filter="5" class="review-filter shrink-0 px-4 py-2 rounded-lg text-xs font-display uppercase tracking-wider font-bold border cursor-pointer">
-              5 Estrelas
-            </button>
-            <button type="button" data-filter="Cafés & Drinks" class="review-filter shrink-0 px-4 py-2 rounded-lg text-xs font-display uppercase tracking-wider font-bold border cursor-pointer">
-              Cafés & Drinks
-            </button>
-            <button type="button" data-filter="Shows & Ambiente" class="review-filter shrink-0 px-4 py-2 rounded-lg text-xs font-display uppercase tracking-wider font-bold border cursor-pointer">
-              Shows & Ambiente
-            </button>
+          <div class="flex flex-wrap gap-2">
+            <button data-filter="all" class="review-filter active px-3.5 py-1.5 rounded-lg border border-gold-500/25 text-xs font-medium">Todas</button>
+            <button data-filter="5" class="review-filter px-3.5 py-1.5 rounded-lg border border-gold-500/25 text-xs font-medium">5 Estrelas</button>
+            <button data-filter="Drinks Autorais" class="review-filter px-3.5 py-1.5 rounded-lg border border-gold-500/25 text-xs font-medium">Drinks</button>
+            <button data-filter="Cervejas & Doses" class="review-filter px-3.5 py-1.5 rounded-lg border border-gold-500/25 text-xs font-medium">Cervejas</button>
+            <button data-filter="Porções & Comidas" class="review-filter px-3.5 py-1.5 rounded-lg border border-gold-500/25 text-xs font-medium">Porções</button>
+            <button data-filter="Música ao Vivo" class="review-filter px-3.5 py-1.5 rounded-lg border border-gold-500/25 text-xs font-medium">Música</button>
           </div>
 
           <div id="reviews-list" class="space-y-4"></div>
@@ -534,427 +451,200 @@
     </div>
   </section>
 
-  <!-- ================= HORÁRIOS & LOCALIZAÇÃO ================= -->
-  <section id="localizacao" class="py-20 bg-forest-850 border-t border-gold-500/15">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="text-center max-w-3xl mx-auto mb-12 reveal-on-scroll">
-        <span class="text-gold-400 font-display uppercase tracking-[0.25em] text-sm font-semibold">Venha Nos Visitar</span>
-        <h2 class="mt-2 font-display text-3xl sm:text-4xl lg:text-5xl font-bold uppercase text-white">
-          Horários & Localização
-        </h2>
+  <!-- ================= LOCALIZAÇÃO & HORÁRIOS ================= -->
+  <section id="localizacao" class="py-20 bg-forest-950">
+    <div class="w-full max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 grid lg:grid-cols-12 gap-8 items-stretch">
+      <div class="lg:col-span-5 p-8 rounded-3xl bg-forest-850 border border-gold-500/25 flex flex-col justify-between space-y-6">
+        <div>
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-gold-400 font-display uppercase tracking-[0.25em] text-xs font-bold">Onde Estamos</span>
+            <span id="location-status-badge" class="px-3 py-1 rounded-full text-xs font-bold uppercase bg-gold-500/20 text-gold-300">Verificando</span>
+          </div>
+          <h2 class="mt-2 font-display text-3xl sm:text-4xl font-bold uppercase text-white">Venha nos Visitar</h2>
+          <p class="mt-3 text-stone-300 text-sm">
+            R. Sen. Flaquer, 684 - Centro, Santo André - SP, 09010-160
+          </p>
+
+          <div class="mt-6 space-y-2 text-sm border-t border-gold-500/15 pt-5">
+            <h3 class="font-display uppercase text-gold-400 tracking-wider font-bold text-xs mb-3">Horário de Funcionamento</h3>
+            <div class="flex justify-between text-stone-300"><span>Segunda e Terça</span><span class="text-rose-400 font-medium">Fechado</span></div>
+            <div class="flex justify-between text-stone-300"><span>Quarta e Quinta</span><span>16:00 às 00:00</span></div>
+            <div class="flex justify-between text-stone-300"><span>Sexta-Feira</span><span>18:00 às 01:00</span></div>
+            <div class="flex justify-between text-stone-300"><span>Sábado</span><span>16:00 às 01:00</span></div>
+            <div class="flex justify-between text-stone-300"><span>Domingo</span><span>16:00 às 00:00</span></div>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap gap-3 pt-2">
+          <button onclick="copyAddress()" class="flex-1 py-3 px-4 rounded-xl bg-forest-950 hover:bg-forest-900 border border-gold-500/30 text-gold-300 font-display uppercase text-xs font-bold tracking-wider transition-all">
+            Copiar Endereço
+          </button>
+          <a href="https://maps.google.com/?q=R.+Sen.+Flaquer,+684+-+Centro,+Santo+André+-+SP" target="_blank" rel="noopener noreferrer" class="flex-1 py-3 px-4 rounded-xl bg-gold-500 hover:bg-gold-400 text-forest-950 text-center font-display uppercase text-xs font-bold tracking-wider transition-all">
+            Abrir no Maps
+          </a>
+        </div>
       </div>
 
-      <div class="grid lg:grid-cols-12 gap-8 items-stretch reveal-on-scroll">
-        <!-- Horários -->
-        <div class="lg:col-span-5 p-6 sm:p-8 rounded-2xl bg-forest-900 border border-gold-500/25 flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between gap-2 pb-4 border-b border-gold-500/20">
-              <h3 class="font-display text-2xl font-bold uppercase text-gold-400">Funcionamento</h3>
-              <span id="location-status-badge" class="px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-forest-800 text-stone-200">
-                Verificando...
-              </span>
-            </div>
-
-            <ul class="mt-5 space-y-3 text-sm">
-              <li class="flex justify-between py-1.5 border-b border-white/5 text-stone-400">
-                <span>Segunda-feira</span>
-                <span class="font-semibold text-rose-400">Fechado</span>
-              </li>
-              <li class="flex justify-between py-1.5 border-b border-white/5 text-stone-400">
-                <span>Terça-feira</span>
-                <span class="font-semibold text-rose-400">Fechado</span>
-              </li>
-              <li class="flex justify-between py-1.5 border-b border-white/5 text-stone-200">
-                <span>Quarta-feira</span>
-                <span class="font-semibold text-gold-300">16:00 às 00:00</span>
-              </li>
-              <li class="flex justify-between py-1.5 border-b border-white/5 text-stone-200">
-                <span>Quinta-feira</span>
-                <span class="font-semibold text-gold-300">16:00 às 00:00</span>
-              </li>
-              <li class="flex justify-between py-1.5 border-b border-white/5 text-stone-200">
-                <span>Sexta-feira</span>
-                <span class="font-semibold text-gold-300">18:00 às 01:00</span>
-              </li>
-              <li class="flex justify-between py-1.5 border-b border-white/5 text-stone-200">
-                <span>Sábado</span>
-                <span class="font-semibold text-gold-300">16:00 às 01:00</span>
-              </li>
-              <li class="flex justify-between py-1.5 text-stone-200">
-                <span>Domingo</span>
-                <span class="font-semibold text-gold-300">16:00 às 00:00</span>
-              </li>
-            </ul>
-          </div>
-
-          <div class="mt-6 pt-5 border-t border-gold-500/20">
-            <p class="text-sm text-stone-300">
-              <strong class="text-gold-400 block uppercase font-display tracking-wider mb-1">Endereço Oficial:</strong>
-              R. Sen. Flaquer, 684 - Centro, Santo André - SP, 09010-160
-            </p>
-            <div class="mt-4 flex flex-wrap gap-3">
-              <button
-                type="button"
-                onclick="copyAddress()"
-                class="btn-outline px-4 py-2.5 rounded-xl text-xs font-display uppercase tracking-wider font-bold cursor-pointer"
-              >
-                📋 Copiar Endereço
-              </button>
-              <a
-                href="https://www.google.com/maps/search/?api=1&query=R.+Sen.+Flaquer,+684+-+Centro,+Santo+André+-+SP"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="btn-gold px-4 py-2.5 rounded-xl text-xs font-display uppercase tracking-wider font-bold"
-              >
-                Abrir no Google Maps
-              </a>
-            </div>
-          </div>
-        </div>
-
-        <!-- Mapa Incorporado -->
-        <div class="lg:col-span-7 rounded-2xl overflow-hidden border border-gold-500/25 min-h-[340px] bg-forest-900 hover:border-gold-400/50 transition-colors duration-300">
-          <iframe
-            title="Mapa do Café Full House Rock Bar em Santo André"
-            src="https://www.google.com/maps?q=R.+Sen.+Flaquer,+684+-+Centro,+Santo+Andr%C3%A9+-+SP&output=embed"
-            class="w-full h-full min-h-[340px] border-0"
-            loading="lazy"
-            referrerpolicy="no-referrer-when-downgrade"
-          ></iframe>
-        </div>
+      <div class="lg:col-span-7 min-h-[380px] rounded-3xl overflow-hidden border border-gold-500/25 shadow-2xl">
+        <iframe
+          title="Mapa Café Full House Santo André"
+          src="https://www.google.com/maps?q=R.+Sen.+Flaquer,+684+-+Centro,+Santo+André+-+SP,+09010-160&output=embed"
+          class="w-full h-full min-h-[380px] border-0"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
       </div>
     </div>
   </section>
 
   <!-- ================= FOOTER ================= -->
-  <footer class="bg-forest-950 border-t border-gold-500/20 pt-14 pb-24 sm:pb-14">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="grid md:grid-cols-3 gap-10 pb-10 border-b border-gold-500/15">
-        <div>
-          <span class="font-display text-2xl font-bold uppercase tracking-wider text-gold-400">
-            Café Full House Rock Bar
-          </span>
-          <p class="mt-3 text-sm text-stone-400 leading-relaxed">
-            Cafés especiais, drinks autorais, porções artesanais e rock ao vivo no coração de Santo André - SP.
-          </p>
-        </div>
-
-        <div>
-          <h4 class="font-display text-sm font-bold uppercase tracking-widest text-gold-400 mb-3">Navegação</h4>
-          <ul class="space-y-2 text-sm text-stone-300">
-            <li><a href="#historia" class="hover:text-gold-400 hover:translate-x-1 inline-block transition-all duration-200">Nossa História</a></li>
-            <li><a href="#cardapio" class="hover:text-gold-400 hover:translate-x-1 inline-block transition-all duration-200">Cardápio</a></li>
-            <li><a href="#agenda" class="hover:text-gold-400 hover:translate-x-1 inline-block transition-all duration-200">Agenda & Shows</a></li>
-            <li><a href="#avaliacoes" class="hover:text-gold-400 hover:translate-x-1 inline-block transition-all duration-200">Avaliações</a></li>
-            <li><a href="#localizacao" class="hover:text-gold-400 hover:translate-x-1 inline-block transition-all duration-200">Localização</a></li>
-          </ul>
-        </div>
-
-        <div>
-          <h4 class="font-display text-sm font-bold uppercase tracking-widest text-gold-400 mb-3">Contato & Privacidade (LGPD)</h4>
-          <ul class="space-y-2 text-sm text-stone-300">
-            <li>
-              <a href="https://wa.me/5511968288545" target="_blank" rel="noopener noreferrer" class="hover:text-gold-400 transition-colors duration-200">
-                WhatsApp Reservas: (11) 96828-8545
-              </a>
-            </li>
-            <li>
-              <button type="button" onclick="openLgpdModal()" class="hover:text-gold-400 transition-colors duration-200 text-left cursor-pointer">
-                Política de Privacidade & Termos (LGPD)
-              </button>
-            </li>
-            <li>
-              <button type="button" onclick="openCookieModal()" class="hover:text-gold-400 transition-colors duration-200 text-left cursor-pointer">
-                Gerenciar Preferências de Cookies
-              </button>
-            </li>
-          </ul>
-        </div>
+  <footer class="bg-forest-950 border-t border-gold-500/20 py-10">
+    <div class="w-full max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-stone-400">
+      <div class="flex items-center gap-3">
+        <img src="rei.cafe.png" alt="Café Full House" class="w-8 h-8 rounded-full border border-gold-400" />
+        <span>© 2026 Café Full House Rock Bar • Santo André - SP</span>
       </div>
-
-      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-stone-400">
-        <p>© 2026 Café Full House Rock Bar • R. Sen. Flaquer, 684 - Centro, Santo André - SP.</p>
-        <p>Em conformidade com a Lei Geral de Proteção de Dados (Lei nº 13.709/2018).</p>
+      <div class="flex items-center gap-5">
+        <button onclick="openLgpdModal()" class="hover:text-gold-400 transition-colors">Privacidade (LGPD)</button>
+        <button onclick="openCookieModal()" class="hover:text-gold-400 transition-colors">Cookies</button>
+        <a href="https://wa.me/5511968288545" target="_blank" rel="noopener noreferrer" class="hover:text-gold-400 transition-colors">WhatsApp</a>
       </div>
     </div>
   </footer>
 
-  <!-- ================= MODAL DE RESERVAS (WHATSAPP) ================= -->
-  <div id="reserve-modal" class="modal-backdrop fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
-    <div class="modal-panel bg-forest-900 border border-gold-500/40 rounded-2xl max-w-lg w-full max-h-[90dvh] overflow-y-auto p-6 sm:p-8 shadow-2xl relative">
-      <button
-        type="button"
-        onclick="closeReserveModal()"
-        aria-label="Fechar janela de reserva"
-        class="absolute top-4 right-4 w-10 h-10 rounded-full bg-forest-800 hover:bg-gold-500 text-stone-300 hover:text-forest-950 flex items-center justify-center transition-colors duration-200 cursor-pointer"
-      >
-        ✕
+  <!-- ================= LIGHTBOX DA GALERIA ================= -->
+  <div id="lightbox-modal" onclick="closeLightbox()" class="fixed inset-0 z-[70] hidden items-center justify-center bg-black/90 backdrop-blur-md p-4">
+    <div onclick="event.stopPropagation()" class="relative max-w-5xl w-full">
+      <button onclick="closeLightbox()" class="absolute -top-11 right-0 text-white hover:text-gold-400 font-display uppercase text-sm tracking-wider">
+        ✕ Fechar
       </button>
+      <img id="lightbox-img" src="" alt="Ampliação" class="w-full max-h-[80vh] object-contain rounded-2xl border border-gold-500/30 shadow-2xl" />
+      <p id="lightbox-caption" class="mt-3 text-center font-display uppercase tracking-wider text-gold-300 text-sm"></p>
+    </div>
+  </div>
 
-      <!-- Etapa 1: Formulário -->
+  <!-- ================= MODAL DE RESERVAS ================= -->
+  <div id="reserve-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+    <div class="w-full max-w-lg rounded-3xl bg-forest-900 border border-gold-500/30 p-6 sm:p-8 shadow-2xl relative">
+      <button onclick="closeReserveModal()" aria-label="Fechar" class="absolute top-5 right-5 text-stone-400 hover:text-white text-xl">✕</button>
+
       <div id="reserve-form-view">
-        <span class="text-xs font-display uppercase tracking-[0.2em] text-gold-400 font-semibold">Atendimento Direto</span>
-        <h3 class="font-display text-2xl sm:text-3xl font-bold uppercase text-white mt-1">Reservar Mesa</h3>
-        <p class="text-sm text-stone-300 mt-1">
-          Preencha os dados abaixo para enviar sua solicitação diretamente ao nosso WhatsApp <strong class="text-gold-300">(11) 96828-8545</strong>.
-        </p>
+        <span class="text-gold-400 font-display uppercase tracking-widest text-xs font-bold">Reserva Rápida</span>
+        <h3 class="mt-1 font-display text-2xl sm:text-3xl font-bold uppercase text-white">Reservar Mesa</h3>
+        <p class="text-xs text-stone-300 mt-1">Preencha os dados e finalize direto pelo WhatsApp oficial da casa.</p>
 
         <form id="reserve-form" class="mt-5 space-y-4">
-          <div>
-            <label for="res-name" class="block text-xs uppercase tracking-wider text-stone-300 mb-1">Nome Completo *</label>
-            <input
-              type="text"
-              id="res-name"
-              required
-              placeholder="Seu nome completo"
-              class="input-field w-full px-4 py-3 rounded-xl bg-forest-950 border border-gold-500/30 text-white"
-            />
-          </div>
-
           <div class="grid sm:grid-cols-2 gap-4">
             <div>
-              <label for="res-phone" class="block text-xs uppercase tracking-wider text-stone-300 mb-1">WhatsApp / Celular *</label>
-              <input
-                type="tel"
-                id="res-phone"
-                inputmode="tel"
-                required
-                placeholder="(11) 99999-9999"
-                class="input-field w-full px-4 py-3 rounded-xl bg-forest-950 border border-gold-500/30 text-white"
-              />
+              <label class="block text-xs text-stone-300 mb-1">Seu Nome</label>
+              <input id="res-name" type="text" required placeholder="Nome completo" class="w-full px-3.5 py-2.5 rounded-xl bg-forest-950 border border-gold-500/25 text-white text-sm" />
             </div>
-
             <div>
-              <label for="res-guests" class="block text-xs uppercase tracking-wider text-stone-300 mb-1">Qtd. de Pessoas *</label>
-              <select
-                id="res-guests"
-                class="input-field w-full px-4 py-3 rounded-xl bg-forest-950 border border-gold-500/30 text-white"
-              >
+              <label class="block text-xs text-stone-300 mb-1">WhatsApp</label>
+              <input id="res-phone" type="tel" required placeholder="(11) 99999-9999" class="w-full px-3.5 py-2.5 rounded-xl bg-forest-950 border border-gold-500/25 text-white text-sm" />
+            </div>
+          </div>
+
+          <div class="grid sm:grid-cols-3 gap-3">
+            <div>
+              <label class="block text-xs text-stone-300 mb-1">Pessoas</label>
+              <select id="res-guests" class="w-full px-3 py-2.5 rounded-xl bg-forest-950 border border-gold-500/25 text-white text-sm">
                 <option value="2 pessoas">2 pessoas</option>
-                <option value="3 pessoas">3 pessoas</option>
-                <option value="4 pessoas" selected>4 pessoas</option>
+                <option value="4 pessoas">4 pessoas</option>
                 <option value="6 pessoas">6 pessoas</option>
-                <option value="8+ pessoas (Grupo/Aniversário)">8+ pessoas (Grupo/Aniversário)</option>
+                <option value="8+ pessoas">8+ pessoas</option>
               </select>
             </div>
-          </div>
-
-          <div class="grid sm:grid-cols-2 gap-4">
             <div>
-              <label for="res-event" class="block text-xs uppercase tracking-wider text-stone-300 mb-1">Dia / Programação *</label>
-              <select
-                id="res-event"
-                class="input-field w-full px-4 py-3 rounded-xl bg-forest-950 border border-gold-500/30 text-white"
-              >
-                <option value="Quarta-Feira - Happy Hour & Café">Quarta-Feira</option>
-                <option value="Quinta-Feira - Rock & Drinks">Quinta-Feira</option>
-                <option value="Sexta-Feira - Classic Rock Night">Sexta-Feira - Classic Rock Night</option>
-                <option value="Sábado - Full House Rock Session">Sábado - Full House Rock Session</option>
-                <option value="Domingo - Acústico & Café Especial">Domingo - Acústico & Café Especial</option>
+              <label class="block text-xs text-stone-300 mb-1">Dia / Evento</label>
+              <select id="res-event" class="w-full px-3 py-2.5 rounded-xl bg-forest-950 border border-gold-500/25 text-white text-sm">
+                <option value="Quarta • Happy Hour">Quarta-Feira</option>
+                <option value="Quinta-Feira • Acústico & Happy Hour">Quinta • Acústico</option>
+                <option value="Sexta-Feira • Classic Rock Night">Sexta • Classic Rock</option>
+                <option value="Sábado • Full House Rock Session">Sábado • Rock Session</option>
+                <option value="Domingo • Rock & Drinks">Domingo</option>
               </select>
             </div>
-
             <div>
-              <label for="res-time" class="block text-xs uppercase tracking-wider text-stone-300 mb-1">Horário de Chegada *</label>
-              <input
-                type="time"
-                id="res-time"
-                value="20:00"
-                required
-                class="input-field w-full px-4 py-3 rounded-xl bg-forest-950 border border-gold-500/30 text-white"
-              />
+              <label class="block text-xs text-stone-300 mb-1">Horário</label>
+              <input id="res-time" type="time" value="20:00" required class="w-full px-3 py-2.5 rounded-xl bg-forest-950 border border-gold-500/25 text-white text-sm" />
             </div>
           </div>
 
           <div>
-            <label for="res-notes" class="block text-xs uppercase tracking-wider text-stone-300 mb-1">Observações (Opcional)</label>
-            <input
-              type="text"
-              id="res-notes"
-              placeholder="Ex: Aniversário, mesa próxima ao palco..."
-              class="input-field w-full px-4 py-3 rounded-xl bg-forest-950 border border-gold-500/30 text-white"
-            />
+            <label class="block text-xs text-stone-300 mb-1">Observações (opcional)</label>
+            <input id="res-notes" type="text" placeholder="Ex: Aniversário, mesa próxima ao palco..." class="w-full px-3.5 py-2.5 rounded-xl bg-forest-950 border border-gold-500/25 text-white text-sm" />
           </div>
 
-          <label class="flex items-start gap-2.5 text-xs text-stone-300 cursor-pointer pt-1">
-            <input type="checkbox" id="res-lgpd" required class="mt-0.5 accent-gold-500" />
-            <span>
-              Autorizo o uso dos meus dados exclusivamente para atendimento da reserva via WhatsApp, conforme a
-              <button type="button" onclick="openLgpdModal()" class="text-gold-400 hover:text-gold-300 underline transition-colors">Política de Privacidade (LGPD)</button>.
-            </span>
-          </label>
-
-          <button
-            type="submit"
-            class="btn-gold w-full py-4 rounded-xl font-display font-bold uppercase tracking-wider text-base cursor-pointer"
-          >
-            Confirmar & Enviar no WhatsApp
+          <button type="submit" class="w-full py-3.5 rounded-xl bg-gold-500 hover:bg-gold-400 text-forest-950 font-display font-bold uppercase tracking-wider text-sm transition-all">
+            Confirmar e Abrir WhatsApp
           </button>
         </form>
       </div>
 
-      <!-- Etapa 2: Confirmação -->
       <div id="reserve-success-view" class="hidden text-center py-4 space-y-4">
-        <div class="w-16 h-16 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center text-3xl mx-auto">
-          ✓
-        </div>
-        <h3 class="font-display text-2xl font-bold uppercase text-white">Protocolo Gerado!</h3>
-        <p id="reserve-protocol-badge" class="inline-block px-4 py-1.5 rounded-full bg-gold-500/20 text-gold-400 font-mono text-sm font-bold"></p>
-        <p class="text-sm text-stone-300">
-          Caso o WhatsApp não tenha aberto automaticamente, clique no botão abaixo para concluir o envio para <strong class="text-gold-300">(11) 96828-8545</strong>:
-        </p>
-
-        <div class="flex flex-col gap-3 pt-2">
-          <a
-            id="whatsapp-direct-link"
-            href="#"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="w-full py-3.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-forest-950 font-display font-bold uppercase tracking-wider text-sm transition-all duration-300"
-          >
-            Abrir WhatsApp Agora
+        <span id="reserve-protocol-badge" class="inline-block px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-400 text-xs font-bold">Protocolo: FH-0000</span>
+        <h3 class="font-display text-2xl font-bold uppercase text-white">Solicitação Pronta!</h3>
+        <p class="text-sm text-stone-300">Caso o WhatsApp não tenha aberto automaticamente, clique no botão abaixo:</p>
+        <div class="flex flex-col sm:flex-row gap-3 pt-2">
+          <a id="whatsapp-direct-link" href="#" target="_blank" rel="noopener noreferrer" class="flex-1 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-forest-950 font-display font-bold uppercase text-sm">
+            Abrir WhatsApp
           </a>
-          <button
-            type="button"
-            onclick="copyReservationSummary()"
-            class="btn-outline w-full py-3 rounded-xl font-display uppercase tracking-wider text-xs font-bold cursor-pointer"
-          >
-            Copiar Comprovante da Reserva
-          </button>
-          <button
-            type="button"
-            onclick="resetReserveModal()"
-            class="text-xs text-stone-400 hover:text-white underline pt-1 transition-colors cursor-pointer"
-          >
-            Fazer outra reserva
+          <button onclick="copyReservationSummary()" class="flex-1 py-3 rounded-xl bg-forest-850 border border-gold-500/30 text-gold-300 font-display font-bold uppercase text-sm">
+            Copiar Resumo
           </button>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- ================= BANNER DE COOKIES (LGPD) ================= -->
-  <div id="cookie-banner" class="fixed bottom-0 inset-x-0 z-50 hidden bg-forest-950/95 backdrop-blur-md border-t border-gold-500/40 p-4 sm:p-6 shadow-2xl animate-slide-up">
-    <div class="max-w-7xl mx-auto flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4">
-      <div class="text-xs sm:text-sm text-stone-300 max-w-3xl">
-        <strong class="text-gold-400 font-display uppercase tracking-wider block mb-1">Privacidade & Cookies (LGPD)</strong>
-        Utilizamos cookies essenciais para o funcionamento do site e cookies opcionais para melhorar sua experiência de navegação, conforme a Lei nº 13.709/2018. Consulte nossa
-        <button type="button" onclick="openLgpdModal()" class="text-gold-400 hover:text-gold-300 underline transition-colors">Política de Privacidade</button>.
-      </div>
-      <div class="flex flex-wrap items-center gap-2.5 shrink-0 w-full sm:w-auto">
-        <button
-          type="button"
-          onclick="openCookieModal()"
-          class="btn-outline px-4 py-2.5 rounded-lg text-xs font-display uppercase tracking-wider font-bold cursor-pointer"
-        >
-          Personalizar
-        </button>
-        <button
-          type="button"
-          onclick="saveCookiePreferences(false, false)"
-          class="px-4 py-2.5 rounded-lg bg-forest-800 hover:bg-forest-700 text-stone-200 hover:text-white text-xs font-display uppercase tracking-wider font-bold transition-colors duration-200 cursor-pointer"
-        >
-          Rejeitar Não Essenciais
-        </button>
-        <button
-          type="button"
-          onclick="saveCookiePreferences(true, true)"
-          class="btn-gold px-5 py-2.5 rounded-lg text-xs font-display uppercase tracking-wider font-bold cursor-pointer"
-        >
-          Aceitar Todos
-        </button>
+  <!-- ================= BANNER DE COOKIES & MODAIS LGPD ================= -->
+  <div id="cookie-banner" class="hidden fixed bottom-4 inset-x-4 max-w-4xl mx-auto z-40 p-5 rounded-2xl bg-forest-900/95 backdrop-blur-md border border-gold-500/30 shadow-2xl flex flex-col sm:flex-row items-center justify-between gap-4">
+    <p class="text-xs text-stone-300">
+      Utilizamos cookies essenciais e de desempenho para melhorar sua experiência no site do <strong>Café Full House</strong>.
+    </p>
+    <div class="flex items-center gap-2 shrink-0">
+      <button onclick="openCookieModal()" class="px-3 py-2 rounded-lg border border-gold-500/30 text-xs text-stone-300 hover:text-white">Preferências</button>
+      <button onclick="saveCookiePreferences(true, true)" class="px-4 py-2 rounded-lg bg-gold-500 text-forest-950 font-bold text-xs">Aceitar</button>
+    </div>
+  </div>
+
+  <div id="cookie-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 p-4">
+    <div class="w-full max-w-md rounded-2xl bg-forest-900 border border-gold-500/30 p-6 space-y-4">
+      <h3 class="font-display text-xl font-bold uppercase text-white">Preferências de Cookies</h3>
+      <label class="flex items-center justify-between text-sm text-stone-300">
+        <span>Essenciais (Obrigatório)</span>
+        <input type="checkbox" checked disabled />
+      </label>
+      <label class="flex items-center justify-between text-sm text-stone-300">
+        <span>Analíticos</span>
+        <input id="cookie-analytics" type="checkbox" />
+      </label>
+      <label class="flex items-center justify-between text-sm text-stone-300">
+        <span>Marketing</span>
+        <input id="cookie-marketing" type="checkbox" />
+      </label>
+      <div class="flex justify-end gap-2 pt-2">
+        <button onclick="closeCookieModal()" class="px-4 py-2 rounded-lg text-xs text-stone-300">Cancelar</button>
+        <button onclick="saveCustomCookies()" class="px-4 py-2 rounded-lg bg-gold-500 text-forest-950 font-bold text-xs">Salvar</button>
       </div>
     </div>
   </div>
 
-  <!-- ================= MODAL PREFERÊNCIAS DE COOKIES ================= -->
-  <div id="cookie-modal" class="modal-backdrop fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
-    <div class="modal-panel bg-forest-900 border border-gold-500/40 rounded-2xl max-w-lg w-full p-6 sm:p-8 shadow-2xl">
-      <div class="flex items-center justify-between pb-4 border-b border-gold-500/20">
-        <h3 class="font-display text-2xl font-bold uppercase text-gold-400">Preferências de Cookies</h3>
-        <button type="button" onclick="closeCookieModal()" class="text-stone-400 hover:text-white text-xl transition-colors cursor-pointer">✕</button>
-      </div>
-
-      <div class="mt-5 space-y-4 text-sm">
-        <div class="p-4 rounded-xl bg-forest-950 border border-gold-500/20 flex items-center justify-between gap-4">
-          <div>
-            <strong class="text-white block">Cookies Estritamente Necessários</strong>
-            <span class="text-xs text-stone-400">Indispensáveis para segurança, reservas e armazenamento do seu consentimento.</span>
-          </div>
-          <span class="text-xs font-bold uppercase text-gold-400 shrink-0">Sempre Ativo</span>
-        </div>
-
-        <label class="p-4 rounded-xl bg-forest-950 border border-gold-500/20 hover:border-gold-500/40 transition-colors flex items-center justify-between gap-4 cursor-pointer">
-          <div>
-            <strong class="text-white block">Cookies Analíticos & Desempenho</strong>
-            <span class="text-xs text-stone-400">Ajudam a entender quais páginas e horários são mais acessados.</span>
-          </div>
-          <input type="checkbox" id="cookie-analytics" class="w-5 h-5 accent-gold-500" />
-        </label>
-
-        <label class="p-4 rounded-xl bg-forest-950 border border-gold-500/20 hover:border-gold-500/40 transition-colors flex items-center justify-between gap-4 cursor-pointer">
-          <div>
-            <strong class="text-white block">Cookies de Marketing & Eventos</strong>
-            <span class="text-xs text-stone-400">Permitem divulgar shows especiais e promoções do Café Full House.</span>
-          </div>
-          <input type="checkbox" id="cookie-marketing" class="w-5 h-5 accent-gold-500" />
-        </label>
-      </div>
-
-      <div class="mt-6 flex justify-end gap-3">
-        <button
-          type="button"
-          onclick="saveCustomCookies()"
-          class="btn-gold w-full py-3 rounded-xl font-display font-bold uppercase tracking-wider text-sm cursor-pointer"
-        >
-          Salvar Minhas Preferências
-        </button>
+  <div id="lgpd-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 p-4">
+    <div class="w-full max-w-lg rounded-2xl bg-forest-900 border border-gold-500/30 p-6 space-y-3 text-xs text-stone-300 leading-relaxed">
+      <h3 class="font-display text-xl font-bold uppercase text-white">Política de Privacidade (LGPD)</h3>
+      <p>Os dados informados nas avaliações (nome e comentário) são armazenados exclusivamente para exibição pública na página do Café Full House Rock Bar.</p>
+      <p>As solicitações de reserva são formatadas localmente e encaminhadas diretamente via WhatsApp oficial da casa.</p>
+      <div class="pt-2 text-right">
+        <button onclick="closeLgpdModal()" class="px-4 py-2 rounded-lg bg-gold-500 text-forest-950 font-bold">Entendi</button>
       </div>
     </div>
   </div>
 
-  <!-- ================= MODAL POLÍTICA DE PRIVACIDADE (LGPD) ================= -->
-  <div id="lgpd-modal" class="modal-backdrop fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
-    <div class="modal-panel bg-forest-900 border border-gold-500/40 rounded-2xl max-w-2xl w-full max-h-[85dvh] overflow-y-auto p-6 sm:p-8 shadow-2xl">
-      <div class="flex items-center justify-between pb-4 border-b border-gold-500/20">
-        <h3 class="font-display text-2xl font-bold uppercase text-gold-400">Política de Privacidade & LGPD</h3>
-        <button type="button" onclick="closeLgpdModal()" class="text-stone-400 hover:text-white text-xl transition-colors cursor-pointer">✕</button>
-      </div>
+  <!-- Toast de Notificação -->
+  <div id="toast" class="hidden fixed bottom-6 right-6 z-50 px-5 py-3 rounded-xl bg-gold-500 text-forest-950 font-semibold text-sm shadow-2xl"></div>
 
-      <div class="mt-5 space-y-4 text-sm text-stone-300 leading-relaxed">
-        <p>
-          <strong class="text-white">1. Controlador dos Dados:</strong> Café Full House Rock Bar, localizado na R. Sen. Flaquer, 684 - Centro, Santo André - SP, CEP 09010-160.
-        </p>
-        <p>
-          <strong class="text-white">2. Dados Coletados e Finalidade:</strong> Coletamos apenas os dados fornecidos voluntariamente por você (nome, telefone WhatsApp, detalhes da reserva ou avaliação) com a finalidade exclusiva de confirmar reservas de mesas e exibir avaliações autorizadas no site, em conformidade com o Art. 7º da Lei nº 13.709/2018 (LGPD).
-        </p>
-        <p>
-          <strong class="text-white">3. Compartilhamento:</strong> Seus dados não são vendidos ou repassados a terceiros, sendo utilizados apenas na comunicação direta via WhatsApp oficial do estabelecimento: (11) 96828-8545.
-        </p>
-        <p>
-          <strong class="text-white">4. Direitos do Titular (Art. 18 da LGPD):</strong> Você pode solicitar a confirmação, acesso, correção ou eliminação dos seus dados a qualquer momento pelo nosso canal oficial de atendimento no WhatsApp (11) 96828-8545.
-        </p>
-      </div>
-
-      <div class="mt-6">
-        <button
-          type="button"
-          onclick="closeLgpdModal()"
-          class="btn-gold w-full py-3 rounded-xl font-display font-bold uppercase tracking-wider text-sm cursor-pointer"
-        >
-          Entendi e Fechar
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Toast de Feedback -->
-  <div id="toast" class="fixed top-24 right-4 z-50 hidden px-5 py-3 rounded-xl bg-gold-500 text-forest-950 font-semibold text-sm shadow-xl"></div>
-
-  <!-- JavaScript Principal (Módulo para Firebase) -->
-  <script src="script.js"></script>
-</body>
-<!-- JavaScript Principal -->
   <script src="script.js"></script>
 </body>
 </html>
